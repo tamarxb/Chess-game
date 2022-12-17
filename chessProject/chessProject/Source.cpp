@@ -60,8 +60,8 @@ void main()
 		turn = WHITE_TURN;
 	else
 		turn = BLACK_TURN;
-	King* bKing = new King(BLACK_KING, 0, 3);		// position in the start of the game
-	King* wKing = new King(WHITE_KING, 7, 3);		//   ================
+	King* bKing = new King(BLACK_KING, 0, 3, '1');		// position in the start of the game
+	King* wKing = new King(WHITE_KING, 7, 3, WHITE);		//   ================
 
 	Board* b = new Board(board, turn, bKing, wKing);
 	b->castFromStringToArray(msgToGraphics);

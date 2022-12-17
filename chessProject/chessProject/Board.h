@@ -9,7 +9,7 @@
 
 
 #define BOARD_LENGTH 8
-#define WHITE 0
+#define WHITE '0'
 
 enum pieces{BLACK_KING = 'k', WHITE_KING = 'K',BLACK_QUEEN = 'q', WHITE_QUEEN = 'Q',
 		BLACK_ROOK = 'r', WHITE_ROOK = 'R', BLACK_KNIGHT = 'n', WHITE_KNIGHT = 'N',
@@ -34,7 +34,7 @@ public:
 
 	//methods
 	void printBoard();							// print _board
-	void move(int destCol, int destRow);		// update the board and check if valid
+	int move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
 
 

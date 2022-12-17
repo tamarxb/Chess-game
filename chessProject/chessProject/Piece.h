@@ -17,7 +17,7 @@ class Piece
 {
 public:
 	// Constructor
-	Piece(char type, int srcCol, int srcRow);
+	Piece(char type, int srcCol, int srcRow, char color);
 
 	//Destructor
 	virtual ~Piece();
@@ -39,6 +39,7 @@ public:
 	Piece& operator=(const Piece& other);
 
 protected:
+	char _color;  // 0 - white, else - black
 	char _type;
 	int _srcCol;
 	int _srcRow;

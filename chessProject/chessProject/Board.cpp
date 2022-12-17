@@ -38,6 +38,11 @@ void Board::printBoard()
 	}
 }
 
+int Board::move(int srcRow, int srcCol, int destCol, int destRow)
+{
+	return 0;
+}
+
 void Board::castFromStringToArray(std::string str)
 {
 	for (int i = 0; i < BOARD_LENGTH; i++)
@@ -47,23 +52,23 @@ void Board::castFromStringToArray(std::string str)
 			char c = str[i * BOARD_LENGTH + j];
 			if (c == BLACK_KING)
 			{
-				_board[i][j] = (Piece*)new King(BLACK_KING, i, j);
+				_board[i][j] = (Piece*)new King(BLACK_KING, i, j, '1');
 			}
 			else if (c == WHITE_KING)
 			{
-				_board[i][j] = (Piece*)new King(WHITE_KING, i, j);
+				_board[i][j] = (Piece*)new King(WHITE_KING, i, j, WHITE);
 			}
 			else if (c == BLACK_ROOK)
 			{
-				_board[i][j] = (Piece*)new Rook(BLACK_ROOK, i, j);
+				_board[i][j] = (Piece*)new Rook(BLACK_ROOK, i, j, '1');
 			}
 			else if (c == WHITE_ROOK)
 			{
-				_board[i][j] = (Piece*)new Rook(WHITE_ROOK, i, j);
+				_board[i][j] = (Piece*)new Rook(WHITE_ROOK, i, j, WHITE);
 			}
 			else          // empty 
 			{
-				_board[i][j] = (Piece*)new Empty(EMPTY, i, j);
+				_board[i][j] = (Piece*)new Empty(EMPTY, i, j, WHITE); // the type doesnt matter bc its Empty
 			}
 		}
 	}

@@ -1,11 +1,12 @@
 #include "Piece.h"
 
 // Constructor
-Piece::Piece(char type, int srcCol, int srcRow)
+Piece::Piece(char type, int srcCol, int srcRow, char color)
 {
 	this->_type = type;
 	this->_srcCol = srcCol;
 	this->_srcRow = srcRow;
+	this->_color = color;
 }
 
 //Destructor
