@@ -8,17 +8,23 @@ in order to read and write information from and to the Backend
 #include <iostream>
 #include <thread>
 #include "Piece.h"
+#include "Board.h"
 
 using std::cout;
 using std::endl;
 using std::string;
 
+#define WHITE_TURN 0
+#define BLACK_TURN 1		
+#define TURN_INDEX 64
+
 
 void main()
 {
 	int validOrNot = VALID_MOVE;
+	Piece* board[BOARD_LENGTH][BOARD_LENGTH];
 	srand(time_t(NULL));
-
+	int turn = -1;
 
 	Pipe p;
 	bool isConnect = p.connect();
@@ -49,7 +55,17 @@ void main()
 	// YOUR CODE
 
 	strcpy_s(msgToGraphics, "rnbkqbnrpppppppp################################PPPPPPPPRNBKQBNR1"); // just example...
+	
+	if (msgToGraphics[TURN_INDEX] == WHITE_TURN)
+		turn = WHITE_TURN;
+	else
+		turn = BLACK_TURN;
+	King* bKing = new King(BLACK_KING, 0, 3);		// position in the start of the game
+	King* wKing = new King(WHITE_KING, 7, 3);		//   ================
 
+	Board* b = new Board(board, turn, bKing, wKing);
+	b->castFromStringToArray(msgToGraphics);
+	b->printBoard();
 	p.sendMessageToGraphics(msgToGraphics);   // send the board string
 
 	// get message from graphics
