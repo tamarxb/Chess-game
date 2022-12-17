@@ -15,7 +15,13 @@ Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn)
 
 Board::~Board()
 {
-	delete _board;
+	for (int i = 0; i < BOARD_LENGTH; i++)
+	{
+		for (int j = 0; j < BOARD_LENGTH; j++)
+		{
+			delete _board[i][j];
+		}
+	}
 }
 
 void Board::printBoard()
@@ -45,9 +51,9 @@ void Board::castFromStringToArray(std::string str)
 			{
 
 			}
-			else
+			else          // empty 
 			{
-
+				_board[i][j] = (Piece*)new Empty(EMPTY, i, j);
 			}
 			// str[i * BOARD_LENGTH + j];
 		}

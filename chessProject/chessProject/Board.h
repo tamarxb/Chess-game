@@ -1,5 +1,6 @@
 #pragma once
 #include "Piece.h"
+#include "Empty.h"
 #include <stdio.h>
 #include <iostream>
 #include <string.h>

@@ -16,9 +16,9 @@ public:
 	int getSrcRow() const;
 
 	// setters
-	void setType(char type);
-	void setSrcCol(int srcCol);
-	void setSrcRow(int srcRow);
+	void setType(const char type);
+	void setSrcCol(const int srcCol);
+	void setSrcRow(const int srcRow);
 
 	// methods
 	int isValidMove(int srcRow, int srcCol) const override;

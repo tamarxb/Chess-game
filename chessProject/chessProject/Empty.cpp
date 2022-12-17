@@ -23,17 +23,17 @@ int Empty::getSrcRow() const
 	return _srcRow;
 }
 
-void Empty::setType(char type)
+void Empty::setType(const char type)
 {
 	_type = type;
 }
 
-void Empty::setSrcCol(int srcCol)
+void Empty::setSrcCol(const int srcCol)
 {
 	_srcCol = srcCol;
 }
 
-void Empty::setSrcRow(int srcRow)
+void Empty::setSrcRow(const int srcRow)
 {
 	_srcRow = srcRow;
 }
