@@ -33,7 +33,7 @@ public:
 	void setSrcRow(const int srcRow);
 
 	// Methods
-	virtual int isValidMove(int srcRow, int srcCol) const = 0;
+	virtual int isValidMove(int destRow, int destCol) const = 0;
 
 	// Operator overloading
 	Piece& operator=(const Piece& other);

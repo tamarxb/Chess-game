@@ -38,7 +38,7 @@ void Empty::setSrcRow(const int srcRow)
 	_srcRow = srcRow;
 }
 
-int Empty::isValidMove(int srcRow, int srcCol) const
+int Empty::isValidMove(int destRow, int destCol) const
 {
 	// its empty so no need to check
 	return -1;
