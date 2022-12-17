@@ -1,5 +1,5 @@
 #pragma once
-#include "MyBoard.h"
+//#include "MyBoard.h"
 #include <string>
 
 #define ValidMove 0                           					
