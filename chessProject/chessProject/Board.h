@@ -1,6 +1,7 @@
 #pragma once
 #include "Piece.h"
 #include "Empty.h"
+#include "King.h"
 #include <stdio.h>
 #include <iostream>
 #include <string.h>
@@ -21,18 +22,18 @@ protected:
 	//fields
 	Piece* _board[BOARD_LENGTH][BOARD_LENGTH];
 	char _turn;			// 0 - white, else - black
-	//King* _blackKing;
-	//King* _whiteKing;
+	King* _blackKing;
+	King* _whiteKing;
 public:
 	//d'tor
-	Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn);
+	Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn, King* blackKing, King* whiteKing);
 	
 	//c'tor
 	~Board();
 
 	//methods
 	void printBoard();							// print _board
-	void move(int destCol, int destRow);		// update the board
+	void move(int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
 
 

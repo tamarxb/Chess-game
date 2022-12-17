@@ -1,7 +1,7 @@
 #include "Board.h"
 
 
-Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn)
+Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn, King* blackKing, King* whiteKing)
 {
 	for (int i = 0; i < BOARD_LENGTH; i++)
 	{
@@ -10,6 +10,8 @@ Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn)
 			_board[i][j] = board[i][j];
 		}
 	}
+	_blackKing = blackKing;
+	_whiteKing = whiteKing;
 	_turn = turn;
 }
 
@@ -43,11 +45,19 @@ void Board::castFromStringToArray(std::string str)
 		for (int j = 0; j < BOARD_LENGTH; j++)
 		{
 			char c = str[i * BOARD_LENGTH + j];
-			if (c == BLACK_KING || c == WHITE_KING)
+			if (c == BLACK_KING)
 			{
-				// create king object
+				_board[i][j] = (Piece*)new King(BLACK_KING, i, j);
 			}
-			else if (c == BLACK_ROOK || c == WHITE_ROOK)
+			else if (c == WHITE_KING)
+			{
+				_board[i][j] = (Piece*)new King(WHITE_KING, i, j);
+			}
+			else if (c == BLACK_ROOK)
+			{
+
+			}
+			else if (c == WHITE_ROOK)
 			{
 
 			}
@@ -55,7 +65,6 @@ void Board::castFromStringToArray(std::string str)
 			{
 				_board[i][j] = (Piece*)new Empty(EMPTY, i, j);
 			}
-			// str[i * BOARD_LENGTH + j];
 		}
 	}
 }
