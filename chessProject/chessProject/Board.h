@@ -2,6 +2,7 @@
 #include "Piece.h"
 #include "Empty.h"
 #include "King.h"
+#include "Rook.h"
 #include <stdio.h>
 #include <iostream>
 #include <string.h>

@@ -1,44 +1,44 @@
 #include "Rook.h"
 
-Bishop::Bishop(char type, int srcCol, int srcRow) : Piece(type, srcCol, srcRow)
+Rook::Rook(char type, int srcCol, int srcRow) : Piece(type, srcCol, srcRow)
 {
 }
 
-Bishop::~Bishop()
+Rook::~Rook()
 {
 }
 
-char Bishop::getType() const
+char Rook::getType() const
 {
 	return _type;
 }
 
-int Bishop::getSrcCol() const
+int Rook::getSrcCol() const
 {
 	return _srcCol;
 }
 
-int Bishop::getSrcRow() const
+int Rook::getSrcRow() const
 {
 	return _srcCol;
 }
 
-void Bishop::setType(const char type)
+void Rook::setType(const char type)
 {
 	_type = type;
 }
 
-void Bishop::setSrcCol(const int srcCol)
+void Rook::setSrcCol(const int srcCol)
 {
 	_srcCol = srcCol;
 }
 
-void Bishop::setSrcRow(const int srcRow)
+void Rook::setSrcRow(const int srcRow)
 {
 	_srcRow = srcRow;
 }
 
-int Bishop::isValidMove(int destRow, int destCol) const
+int Rook::isValidMove(int destRow, int destCol) const
 {
 	if (destRow == _srcRow || destCol == _srcCol)
 	{

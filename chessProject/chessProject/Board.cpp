@@ -55,11 +55,11 @@ void Board::castFromStringToArray(std::string str)
 			}
 			else if (c == BLACK_ROOK)
 			{
-
+				_board[i][j] = (Piece*)new Rook(BLACK_ROOK, i, j);
 			}
 			else if (c == WHITE_ROOK)
 			{
-
+				_board[i][j] = (Piece*)new Rook(WHITE_ROOK, i, j);
 			}
 			else          // empty 
 			{

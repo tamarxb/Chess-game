@@ -5,15 +5,15 @@
 
 #define MAX_ROW_AND_COL 8
 
-class Bishop : public Piece
+class Rook : public Piece
 {
 public:
 
 	// Constructor
-	Bishop(char type, int srcCol, int srcRow);
+	Rook(char type, int srcCol, int srcRow);
 
 	//Destructor
-	~Bishop();
+	~Rook();
 
 	// Getters
 	char getType() const;
