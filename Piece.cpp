@@ -78,7 +78,7 @@ void Piece::setDestRow(const int destRow)
 	this->_destRow = destRow;
 }
 
-Piece* Piece::operator=(const Piece& other)
+Piece& Piece::operator=(const Piece& other)
 {
 	// copy fields
 	this->_color = other._color;
@@ -87,4 +87,5 @@ Piece* Piece::operator=(const Piece& other)
 	this->_srcCol = other._srcCol;
 	this->_srcRow = other._srcRow;
 	this->_type = other._type;
+	return *this;
 }

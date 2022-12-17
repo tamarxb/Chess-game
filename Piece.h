@@ -42,7 +42,7 @@ public:
 	virtual double isValidMove() const = 0;
 
 	// Operator overloading
-	Piece* operator=(const Piece& other);
+	Piece& operator=(const Piece& other);
 
 protected:
 	std::string _color;
