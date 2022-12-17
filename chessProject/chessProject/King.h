@@ -24,7 +24,7 @@ public:
 	void setSrcRow(const int srcRow);
 
 	// methods
-	int isValidMove(int srcRow, int srcCol) const override;
+	int isValidMove(int destRow, int destCol) const override;
 
 protected:
 	char _type;
