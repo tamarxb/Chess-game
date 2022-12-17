@@ -38,9 +38,27 @@ void Board::printBoard()
 	}
 }
 
-int Board::move(int srcRow, int srcCol, int destCol, int destRow)
+std::string Board::move(int srcRow, int srcCol, int destCol, int destRow)
 {
-	return 0;
+	if (_board[srcRow][srcCol]->getColor() != _turn || _board[srcRow][srcCol]->getType() == '#')
+	{
+		return INVALID_MOVE_SRC_EMPTY;
+	}
+	if (_board[destRow][destCol]->getColor() == _turn)
+	{
+		return INVALID_MOVE_DEST_TAKEN;
+	}
+	// NEED TO ADD INVALID CHESS (4)
+	if (destCol > BOARD_LENGTH || srcCol > BOARD_LENGTH)
+	{
+		return INVALID_MOVE_INDEX_INVALID;
+	}
+	if (destCol == srcCol && destRow == srcRow)
+	{
+		return INVALID_MOVE_SAME_SRC_AND_DEST;
+	}
+	// need to add chess check
+	return VALID_MOVE;
 }
 
 void Board::castFromStringToArray(std::string str)

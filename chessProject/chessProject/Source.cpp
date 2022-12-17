@@ -1,14 +1,18 @@
 /*
 This file servers as an example of how to use Pipe.h file.
-It is recommended to use the following code in your project,
+It is recommended to use the following code in your project, 
 in order to read and write information from and to the Backend
 */
 
 #include "Pipe.h"
-#include <iostream>
-#include <thread>
 #include "Piece.h"
 #include "Board.h"
+#include "Empty.h"
+#include "King.h"
+#include "Rook.h"
+#include <string.h>
+#include <iostream>
+#include <thread>
 
 using std::cout;
 using std::endl;
@@ -21,13 +25,14 @@ using std::string;
 
 void main()
 {
-	int validOrNot = VALID_MOVE;
-	Piece* board[BOARD_LENGTH][BOARD_LENGTH];
 	srand(time_t(NULL));
-	int turn = -1;
 
+	
 	Pipe p;
 	bool isConnect = p.connect();
+	int turn = -1;
+	Piece* board[8][8];
+	std::string code = VALID_MOVE;
 
 	string ans;
 	while (!isConnect)
@@ -42,13 +47,13 @@ void main()
 			Sleep(5000);
 			isConnect = p.connect();
 		}
-		else
+		else 
 		{
 			p.close();
 			return;
 		}
 	}
-
+	
 
 	char msgToGraphics[1024];
 	// msgToGraphics should contain the board string accord the protocol
@@ -56,6 +61,12 @@ void main()
 
 	strcpy_s(msgToGraphics, "rnbkqbnrpppppppp################################PPPPPPPPRNBKQBNR1"); // just example...
 	
+	p.sendMessageToGraphics(msgToGraphics);   // send the board string
+
+	// get message from graphics
+	string msgFromGraphics = p.getMessageFromGraphics();
+
+
 	if (msgToGraphics[TURN_INDEX] == WHITE_TURN)
 		turn = WHITE_TURN;
 	else
@@ -66,33 +77,29 @@ void main()
 	Board* b = new Board(board, turn, bKing, wKing);
 	b->castFromStringToArray(msgToGraphics);
 	b->printBoard();
-	p.sendMessageToGraphics(msgToGraphics);   // send the board string
+	//p.sendMessageToGraphics(msgToGraphics);   // send the board string
 
-	// get message from graphics
-	string msgFromGraphics = p.getMessageFromGraphics();
-	strcpy_s(msgToGraphics, VALID_MOVE); // msgToGraphics should contain the result of the operation
 	while (msgFromGraphics != "quit")
 	{
 		// should handle the string the sent from graphics
 		// according the protocol. Ex: e2e4           (move e2 to e4)
-
+		
 		// YOUR CODE
 		
+		strcpy_s(msgToGraphics, "YOUR CODE"); // msgToGraphics should contain the result of the operation
 
 		/******* JUST FOR EREZ DEBUGGING ******/
-		//int r = rand() % 10; // just for debugging......
-		//msgToGraphics[0] = (char)(1 + '0');
-		//msgToGraphics[1] = 0;
+	//	int r = rand() % 10; // just for debugging......
+	//	msgToGraphics[0] = (char)(1 + '0');
+	//	msgToGraphics[1] = 0;
 		/******* JUST FOR EREZ DEBUGGING ******/
+
 
 		// return result to graphics		
-		p.sendMessageToGraphics(msgToGraphics);
+		p.sendMessageToGraphics(msgToGraphics);   
 
 		// get message from graphics
 		msgFromGraphics = p.getMessageFromGraphics();
-
-
-		strcpy_s(msgToGraphics, VALID_MOVE);
 	}
 
 	p.close();

@@ -34,7 +34,7 @@ public:
 
 	//methods
 	void printBoard();							// print _board
-	int move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
+	std::string move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
 
 

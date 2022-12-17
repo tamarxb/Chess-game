@@ -1,12 +1,17 @@
 #include "Piece.h"
 
 // Constructor
+//Piece::Piece(char type, int srcCol, int srcRow, char color)
+//{
+
+//}
+
 Piece::Piece(char type, int srcCol, int srcRow, char color)
 {
-	this->_type = type;
-	this->_srcCol = srcCol;
-	this->_srcRow = srcRow;
-	this->_color = color;
+	_type = type;
+	_srcCol = srcCol;
+	_srcRow = srcRow;
+	_color = color;
 }
 
 //Destructor
@@ -32,13 +37,13 @@ int Piece::getSrcRow() const
 	return this->_srcRow;
 }
 
+char Piece::getColor() const
+{
+	return _color;
+}
+
 
 // Setters
-
-void Piece::setType(const char type)
-{
-	this->_type = type;
-}
 
 void Piece::setSrcCol(const int srcCol)
 {
@@ -50,6 +55,16 @@ void Piece::setSrcRow(const int srcRow)
 	this->_srcRow = srcRow;
 }
 
+void Piece::setType(const int type)
+{
+	_type = type;
+}
+
+void Piece::setColor(const char color)
+{
+	_color = color;
+}
+
 
 Piece& Piece::operator=(const Piece& other)
 {
@@ -59,3 +74,4 @@ Piece& Piece::operator=(const Piece& other)
 	this->_type = other._type;
 	return *this;
 }
+
