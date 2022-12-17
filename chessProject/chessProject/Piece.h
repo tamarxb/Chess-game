@@ -5,7 +5,6 @@
 #define VALID_MOVE 0                           					
 #define VALID_MOVE_AND_CHESS 1							 
 #define IVALID_MOVE_SRC_EMPTY 2		
-
 #define INVALID_MOVE_DEST_TAKEN 3										 
 #define INVALID_MOVE_CHESS 4                              
 #define INVALID_MOVE_INDEX_INVALID 5    
@@ -18,7 +17,7 @@ class Piece
 {
 public:
 	// Constructor
-	Piece(std::string color, char type, int srcCol, int destCol, int srcRow, int destRow);
+	Piece(std::string color, char type, int srcCol, int srcRow);
 
 	//Destructor
 	virtual ~Piece();
@@ -49,7 +48,5 @@ protected:
 	std::string _color;
 	char _type;
 	int _srcCol;
-	int _destCol;
 	int _srcRow;
-	int _destRow;
 };

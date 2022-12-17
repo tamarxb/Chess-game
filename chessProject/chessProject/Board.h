@@ -1,0 +1,38 @@
+#pragma once
+#include "Piece.h"
+#include <stdio.h>
+#include <iostream>
+#include <string.h>
+
+
+#define BOARD_LENGTH 8
+#define WHITE 0
+
+enum pieces{BLACK_KING = 'k', WHITE_KING = 'K',BLACK_QUEEN = 'q', WHITE_QUEEN = 'Q',
+		BLACK_ROOK = 'r', WHITE_ROOK = 'R', BLACK_KNIGHT = 'n', WHITE_KNIGHT = 'N',
+		BLACK_BISHOP = 'b', WHITE_BISHOP = 'B', BLACK_PAWN = 'p', WHITE_PAWN = 'P',
+		EMPTY = '#' };
+
+
+class Board
+{
+protected:
+	//fields
+	Piece* _board[BOARD_LENGTH][BOARD_LENGTH];
+	char _turn;			// 0 - white, else - black
+	//King* _blackKing;
+	//King* _whiteKing;
+public:
+	//d'tor
+	Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn);
+	
+	//c'tor
+	~Board();
+
+	//methods
+	void printBoard();							// print _board
+	void move(int destCol, int destRow);		// update the board
+	void castFromStringToArray(std::string str);	// cast the string into _board
+
+
+};

@@ -16,6 +16,7 @@ using std::string;
 
 void main()
 {
+	int validOrNot = VALID_MOVE;
 	srand(time_t(NULL));
 
 
@@ -68,12 +69,14 @@ void main()
 		//msgToGraphics[1] = 0;
 		/******* JUST FOR EREZ DEBUGGING ******/
 
-
 		// return result to graphics		
 		p.sendMessageToGraphics(msgToGraphics);
 
 		// get message from graphics
 		msgFromGraphics = p.getMessageFromGraphics();
+
+
+		strcpy_s(msgToGraphics, VALID_MOVE);
 	}
 
 	p.close();
