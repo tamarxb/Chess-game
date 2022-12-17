@@ -1,9 +1,8 @@
 #include "Piece.h"
 
 // Constructor
-Piece::Piece(std::string color, char type, int srcCol, int srcRow)
+Piece::Piece(char type, int srcCol, int srcRow)
 {
-	this->_color = color;
 	this->_type = type;
 	this->_srcCol = srcCol;
 	this->_srcRow = srcRow;
@@ -15,10 +14,6 @@ Piece::~Piece()
 }
 
 // Getters
-std::string Piece::getColor() const
-{
-	return this->_color;
-}
 
 char Piece::getType() const
 {
@@ -38,10 +33,6 @@ int Piece::getSrcRow() const
 
 
 // Setters
-void Piece::setColor(const std::string color)
-{
-	this->_color = color;
-}
 
 void Piece::setType(const char type)
 {
@@ -62,7 +53,6 @@ void Piece::setSrcRow(const int srcRow)
 Piece& Piece::operator=(const Piece& other)
 {
 	// copy fields
-	this->_color = other._color;
 	this->_srcCol = other._srcCol;
 	this->_srcRow = other._srcRow;
 	this->_type = other._type;
