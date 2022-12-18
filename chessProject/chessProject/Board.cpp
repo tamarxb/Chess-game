@@ -58,6 +58,10 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	{
 		return INVALID_MOVE_SAME_SRC_AND_DEST;
 	}
+	if (_board[srcRow][srcCol]->isValidMove(destRow, destCol) == INVALID_MOVE_AND_INVALID_MOVEMENT)
+	{
+		return INVALID_MOVE_AND_INVALID_MOVEMENT;
+	}
 	_board[destRow][destCol] = _board[srcRow][srcCol];
 	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
 	// need to add chess check
@@ -89,7 +93,7 @@ void Board::castFromStringToArray(std::string str)
 			}
 			else          // empty 
 			{
-				_board[i][j] = (Piece*)new Empty(EMPTY, i, j, WHITE); // the type doesnt matter bc its Empty
+				_board[i][j] = (Piece*)new Empty(EMPTY, i, j, EMPTY_COLOR);  
 			}
 		}
 	}

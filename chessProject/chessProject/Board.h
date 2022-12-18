@@ -10,6 +10,7 @@
 
 #define BOARD_LENGTH 8
 #define WHITE '0'
+#define EMPTY_COLOR '2'
 
 enum pieces{BLACK_KING = 'k', WHITE_KING = 'K',BLACK_QUEEN = 'q', WHITE_QUEEN = 'Q',
 		BLACK_ROOK = 'r', WHITE_ROOK = 'R', BLACK_KNIGHT = 'n', WHITE_KNIGHT = 'N',
