@@ -28,6 +28,7 @@ Board::~Board()
 
 void Board::printBoard()
 {
+	std::cout << "FIRST: " << _board[0][0]->getType() << "\n";
 	for (int i = 0; i < BOARD_LENGTH; i++)
 	{
 		for (int j = 0; j < BOARD_LENGTH; j++)
@@ -38,7 +39,7 @@ void Board::printBoard()
 	}
 }
 
-std::string Board::move(int srcRow, int srcCol, int destCol, int destRow)
+const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 {
 	if (_board[srcRow][srcCol]->getColor() != _turn || _board[srcRow][srcCol]->getType() == '#')
 	{
@@ -57,6 +58,8 @@ std::string Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	{
 		return INVALID_MOVE_SAME_SRC_AND_DEST;
 	}
+	_board[destRow][destCol] = _board[srcRow][srcCol];
+	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
 	// need to add chess check
 	return VALID_MOVE;
 }
@@ -90,4 +93,9 @@ void Board::castFromStringToArray(std::string str)
 			}
 		}
 	}
+}
+
+void Board::setTurn(const int turn)
+{
+	_turn = turn;
 }

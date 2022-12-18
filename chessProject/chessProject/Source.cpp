@@ -13,13 +13,14 @@ in order to read and write information from and to the Backend
 #include <string.h>
 #include <iostream>
 #include <thread>
+#include <cstring>
 
 using std::cout;
 using std::endl;
 using std::string;
 
-#define WHITE_TURN 0
-#define BLACK_TURN 1		
+#define WHITE_TURN '0'
+#define BLACK_TURN '1'		
 #define TURN_INDEX 64
 
 
@@ -75,8 +76,9 @@ void main()
 	King* wKing = new King(WHITE_KING, 7, 3, WHITE);		//   ================
 
 	Board* b = new Board(board, turn, bKing, wKing);
+
 	b->castFromStringToArray(msgToGraphics);
-	b->printBoard();
+
 	//p.sendMessageToGraphics(msgToGraphics);   // send the board string
 
 	while (msgFromGraphics != "quit")
@@ -86,8 +88,20 @@ void main()
 		
 		// YOUR CODE
 		
-		strcpy_s(msgToGraphics, "YOUR CODE"); // msgToGraphics should contain the result of the operation
+		//////////////////////////////////////////////////
+		int startColIndex = msgFromGraphics[0] - 'a';
+		int startRowIndex = 7 - (msgFromGraphics[1] - '1');
+		int  endColIndex = msgFromGraphics[2] - 'a';				// casting to indexes in 2d array
+		int endRowIndex = 7 - (msgFromGraphics[3] - '1');
+		//////////////////////////////////////////////////
+		
+		std::cout << "trying to move from " << startRowIndex << ", " << startColIndex << " to "
+			<< endRowIndex << ", " << endColIndex << "\n";
+		const char* code = b->move(startRowIndex, startColIndex, endColIndex, endRowIndex);
 
+		//strcpy_s()
+		strcpy_s(msgToGraphics, code); // msgToGraphics should contain the result of the operation
+		b->printBoard();
 		/******* JUST FOR EREZ DEBUGGING ******/
 	//	int r = rand() % 10; // just for debugging......
 	//	msgToGraphics[0] = (char)(1 + '0');
@@ -100,6 +114,13 @@ void main()
 
 		// get message from graphics
 		msgFromGraphics = p.getMessageFromGraphics();
+		std::cout << msgFromGraphics << std::endl;
+		if (turn == BLACK_TURN && code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
+		{
+			b->setTurn(WHITE_TURN);
+		}
+		else if(code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
+			b->setTurn(BLACK_TURN);
 	}
 
 	p.close();
