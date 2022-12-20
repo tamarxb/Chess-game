@@ -18,5 +18,9 @@ public:
 
 	// methods
 	std::string isValidMove(int destRow, int destCol) const override;
+	
+	// setters
+	void setSrcCol(int srcCol);
+	void setSrcRow(int srcRow);
 };
 

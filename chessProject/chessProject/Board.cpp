@@ -1,5 +1,5 @@
 #include "Board.h"
-
+#include <algorithm>
 
 Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn, King* blackKing, King* whiteKing)
 {
@@ -41,11 +41,15 @@ void Board::printBoard()
 
 const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 {
+	std::cout << "src: " << _board[srcRow][srcCol]->getType() << "\n";
+	std::cout << "dest: " << _board[destRow][destCol]->getType() << "\n";
+	_board[srcRow][srcCol]->setSrcCol(srcCol);
+	_board[srcRow][srcCol]->setSrcRow(srcRow);
 	if (_board[srcRow][srcCol]->getColor() != _turn || _board[srcRow][srcCol]->getType() == '#')
 	{
 		return INVALID_MOVE_SRC_EMPTY;
 	}
-	if (_board[destRow][destCol]->getColor() == _turn)
+	if (_board[destRow][destCol]->getColor() == _turn && _board[destRow][destCol]->getType() != EMPTY)
 	{
 		return INVALID_MOVE_DEST_TAKEN;
 	}
@@ -61,6 +65,15 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	if (_board[srcRow][srcCol]->isValidMove(destRow, destCol) == INVALID_MOVE_AND_INVALID_MOVEMENT)
 	{
 		return INVALID_MOVE_AND_INVALID_MOVEMENT;
+	}
+
+	// checking if there are pieces the blocking the Piece
+	for (int col = std::min(srcCol, destCol) + 1; col < std::max(srcCol, destCol); col++)
+	{
+		if (_board[srcRow][col]->getType() != EMPTY)
+		{
+			return INVALID_MOVE_AND_INVALID_MOVEMENT;
+		}
 	}
 	_board[destRow][destCol] = _board[srcRow][srcCol];
 	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty

@@ -11,16 +11,19 @@ Rook::~Rook()
 
 std::string Rook::isValidMove(int destRow, int destCol) const
 {
-	if (destRow != _srcRow && destCol != _srcCol)
+	if (_srcRow != destRow && _srcCol != destCol)
 	{
 		return INVALID_MOVE_AND_INVALID_MOVEMENT;
 	}
-
-	// checking if there are pieces the blocking the Rook
-	//;
-	//for (int col = std::min(_srcCol, destCol) + 1; col < std::max(_srcCol, destCol); col++)
-	//{
-	//	if()
-	//}
 	return VALID_MOVE;
+}
+
+void Rook::setSrcCol(int srcCol)
+{
+	_srcCol = srcCol;
+}
+
+void Rook::setSrcRow(int srcRow)
+{
+	_srcRow = srcRow;
 }

@@ -97,6 +97,8 @@ void main()
 		
 		std::cout << "trying to move from " << startRowIndex << ", " << startColIndex << " to "
 			<< endRowIndex << ", " << endColIndex << "\n";
+		/*WHITE_TURN '0'
+		BLACK_TURN '1'	*/
 		const char* code = b->move(startRowIndex, startColIndex, endColIndex, endRowIndex);
 
 		//strcpy_s()
@@ -108,19 +110,29 @@ void main()
 	//	msgToGraphics[1] = 0;
 		/******* JUST FOR EREZ DEBUGGING ******/
 
-
+		if (turn == BLACK_TURN && code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
+		{
+			turn = WHITE_TURN;
+			b->setTurn(WHITE_TURN);
+		}
+		else if (code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
+		{
+			turn = BLACK_TURN;
+			b->setTurn(BLACK_TURN);
+		}
+			
+		std::cout << "current turn: ";
+		if (turn == BLACK_TURN)
+			std::cout << "BLACK" << std::endl;
+		else
+			std::cout << "WHITE" << std::endl;
 		// return result to graphics		
 		p.sendMessageToGraphics(msgToGraphics);   
 
 		// get message from graphics
 		msgFromGraphics = p.getMessageFromGraphics();
 		std::cout << msgFromGraphics << std::endl;
-		if (turn == BLACK_TURN && code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
-		{
-			b->setTurn(WHITE_TURN);
-		}
-		else if(code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
-			b->setTurn(BLACK_TURN);
+		
 	}
 
 	p.close();
