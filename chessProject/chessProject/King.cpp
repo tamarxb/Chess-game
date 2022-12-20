@@ -10,7 +10,8 @@ King::~King()
 
 std::string King::isValidMove(int destRow, int destCol) const
 {
-	if ((abs(this->_srcRow - this->_srcCol) <= 1) && (abs(destRow - destCol) <= 1))
+	
+	if ((abs(destRow - _srcRow) <= 1) && (abs(destCol - _srcCol) <= 1))
 	{
 		return VALID_MOVE;
 	}
