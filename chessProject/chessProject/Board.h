@@ -27,6 +27,7 @@ protected:
 	char _turn;			// 0 - white, else - black
 	King* _blackKing;
 	King* _whiteKing;
+
 public:
 	//d'tor
 	Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn, King* blackKing, King* whiteKing);
@@ -38,10 +39,14 @@ public:
 	void printBoard();							// print _board
 	const char* move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
-	bool isKingUnderAttack(int srcRow, int srcCol, int destCol, int destRow) const;
+	bool isKingUnderAttack(const Piece& piece) const;
 	bool isTherePiecesThatBlocking(int min, int max, int srcRow, 
 		int srcCol, int destRow, int destCol, bool checkCol) const;
+	void copyBoard(Piece* srcPiece[BOARD_LENGTH][BOARD_LENGTH], Piece* destBoard[BOARD_LENGTH][BOARD_LENGTH]);
 	// setters
 	void setTurn(const int turn);
+
+	// operator overload
+	Board& operator=(const Board& other);
 
 };

@@ -1,4 +1,5 @@
 #include "Board.h"
+#include "Piece.h"
 #include <algorithm>
 
 //c'tor
@@ -79,17 +80,26 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 			return INVALID_MOVE_AND_INVALID_MOVEMENT;
 		}
 	}
-	/* after all checking we know that the movement is valid and all that
-	remains is to check if the move that took place caused check on the king*/
-	if (isKingUnderAttack(srcRow, srcCol, destCol, destRow))
-	{
-		_board[destRow][destCol] = _board[srcRow][srcCol];
-		_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE);
-		return VALID_MOVE_AND_CHESS;
-	}
+	Piece* copyThisBoard[BOARD_LENGTH][BOARD_LENGTH];
+	copyBoard(this->_board, copyThisBoard);
 	_board[destRow][destCol] = _board[srcRow][srcCol];
 	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
+	_board[destRow][destCol]->setSrcCol(destCol);
+	_board[destRow][destCol]->setSrcRow(destRow);
+	/* after all checking we know that the movement is valid and all that
+	remains is to check if the move that took place caused check on the king*/
+	if (isKingUnderAttack(*_board[destRow][destCol]))
+	{
+		return VALID_MOVE_AND_CHESS;
+	}
 	
+	
+	//if (isKingUnderAttack(destRow, destCol))	// after movement
+	//{
+	//	// return the last board, I'm not using the operator overloading 
+	//	copyBoard(copyThisBoard, this->_board);
+	//	return INVALID_MOVE_CHESS;
+	//}
 	
 
 	// need to add chess check
@@ -129,34 +139,60 @@ void Board::castFromStringToArray(std::string str)
 	}
 }
 
-/*return true if the king is under attack*/
-bool Board::isKingUnderAttack(int srcRow, int srcCol, int destCol, int destRow) const
+bool Board::isKingUnderAttack(const Piece& piece) const
 {
 	King* king;
-	bool checkCol = true;
 	if (_turn == WHITE)
 		king = _blackKing;   // enemy king
 	else
 		king = _whiteKing;
-	int kingSrcCol = king->getSrcCol();
-	int kingSrcRow = king->getSrcRow();
-	int type = _board[srcRow][srcCol]->getType();
-	if(type == BLACK_ROOK || type == WHITE_ROOK)
+
+	// if the piece is not on the same row/col/diagn so there is no need to check the Piece isnt
+	// attcking the king
+	if (piece.getSrcRow() != king->getSrcRow() && piece.getSrcCol() != king->getSrcCol() &&
+		std::abs(piece.getSrcRow() - king->getSrcRow()) != std::abs(piece.getSrcCol() - king->getSrcCol()))
 	{
-		if (kingSrcRow == destRow)		// king and rook on the same col
-		{
-			int min = std::min(kingSrcCol, destCol);
-			int max = std::max(kingSrcCol, destCol);
-			checkCol = false;	// need to check row
-			return isTherePiecesThatBlocking(min, max, srcRow, srcCol, destRow, destCol, checkCol);
-		}
-		else if (destCol == kingSrcCol)	// king and rook on the same col
-		{
-			int min = std::min(destRow, kingSrcRow);
-			int max = std::max(destRow, kingSrcRow);
-			return isTherePiecesThatBlocking(min, max, srcRow, srcCol, destRow, destCol, checkCol);
-		}
 		return false;
+	}
+		
+
+	// checking if there is other Pieces the bloacking the king
+
+	if (piece.getSrcRow() == king->getSrcRow())
+	{
+		int minCol = std::min(piece.getSrcCol(), king->getSrcCol());
+		int maxCol = std::max(piece.getSrcCol(), king->getSrcCol());
+	
+		for (int i = minCol; i < maxCol; i++)
+		{
+			if (_board[piece.getSrcRow()][i]->getType() != EMPTY)
+			{
+				if (piece.getSrcCol() != i && king->getSrcCol() != i)
+					return false;
+			}
+			//&& _board[i][piece.getSrcCol()]->getType() != BLACK_ROOK && _board[i][piece.getSrcCol()]->getType() != WHITE_ROOK)
+		}
+	}
+	else if(piece.getSrcCol() == king->getSrcCol())		// same col
+	{
+		int minRow = std::min(piece.getSrcRow(), king->getSrcRow());
+		int maxRow = std::max(piece.getSrcRow(), king->getSrcRow());
+
+		for (int i = minRow; i < maxRow; i++)
+		{
+			if (_board[i][piece.getSrcCol()]->getType() != EMPTY)
+			{
+				if(piece.getSrcRow() != i && king->getSrcRow() != i)
+					return false;
+			}
+			// && _board[piece.getSrcRow()][i]->getType() != BLACK_ROOK && _board[piece.getSrcRow()][i]->getType() != WHITE_ROOK
+		}
+	}
+	// need to add else for diagonal but later
+	if ((piece.getType() == BLACK_ROOK || piece.getType() == WHITE_ROOK) 
+		&& (piece.getSrcRow() == king->getSrcRow() || piece.getSrcCol() == king->getSrcCol()))
+	{ 
+		return true;
 	}
 	
 	return false;
@@ -191,8 +227,38 @@ bool Board::isTherePiecesThatBlocking(int min, int max, int srcRow, int srcCol, 
 	
 	return true;
 }
+
+void Board::copyBoard(Piece* srcPiece[BOARD_LENGTH][BOARD_LENGTH], Piece* destBoard[BOARD_LENGTH][BOARD_LENGTH])
+{
+	// deep copy
+	for (int i = 0; i < BOARD_LENGTH; i++)
+	{
+		for (int j = 0; j < BOARD_LENGTH; j++)
+		{
+			destBoard[i][j] = srcPiece[i][j];
+		}
+	}
+}
 	
 void Board::setTurn(const int turn)
 {
 	_turn = turn;
+}
+
+Board& Board::operator=(const Board& other)
+{
+	// copy fields
+	this->_blackKing = other._blackKing;
+	this->_whiteKing = other._whiteKing;	// I have = operator overload in Piece
+	this->_turn = other._turn;
+
+	// deep copy
+	for (int i = 0; i < BOARD_LENGTH; i++)
+	{
+		for (int j = 0; j < BOARD_LENGTH; j++)
+		{
+			this->_board[i][j] = other._board[i][j];
+		}
+	}
+	return *this;
 }
