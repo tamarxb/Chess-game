@@ -36,6 +36,7 @@ public:
 
 	// Methods
 	virtual std::string isValidMove(int destRow, int destCol) const = 0;
+	virtual bool isAttacking(int destRow, int destCol) const = 0;
 
 	// Operator overloading
 	Piece& operator=(const Piece& other);

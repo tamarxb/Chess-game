@@ -37,6 +37,7 @@ public:
 	void printBoard();							// print _board
 	const char* move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
+	bool isKingUnderAttack(int destCol, int destRow);
 
 	// setters
 	void setTurn(const int turn);

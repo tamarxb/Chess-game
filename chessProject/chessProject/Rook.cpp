@@ -18,6 +18,11 @@ std::string Rook::isValidMove(int destRow, int destCol) const
 	return VALID_MOVE;
 }
 
+bool Rook::isAttacking(int destRow, int destCol) const
+{
+	return false;
+}
+
 void Rook::setSrcCol(int srcCol)
 {
 	_srcCol = srcCol;

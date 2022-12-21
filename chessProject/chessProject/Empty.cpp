@@ -13,3 +13,8 @@ std::string Empty::isValidMove(int destRow, int destCol) const
 	// its empty so no need to check
 	return "0";
 }
+
+bool Empty::isAttacking(int destRow, int destCol) const
+{
+	return false;		// empty cant attack king
+}

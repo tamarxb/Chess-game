@@ -18,3 +18,8 @@ std::string King::isValidMove(int destRow, int destCol) const
 	return INVALID_MOVE_AND_INVALID_MOVEMENT;
 
 }
+
+bool King::isAttacking(int destRow, int destCol) const
+{
+	return false;
+}
