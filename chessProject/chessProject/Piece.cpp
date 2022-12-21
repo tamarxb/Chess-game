@@ -1,11 +1,5 @@
 #include "Piece.h"
 
-// Constructor
-//Piece::Piece(char type, int srcCol, int srcRow, char color)
-//{
-
-//}
-
 Piece::Piece(char type, int srcCol, int srcRow, char color)
 {
 	_type = type;
@@ -65,6 +59,7 @@ void Piece::setColor(const char color)
 	_color = color;
 }
 
+// operator overload
 
 Piece& Piece::operator=(const Piece& other)
 {

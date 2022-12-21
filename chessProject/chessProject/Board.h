@@ -1,7 +1,7 @@
 #pragma once
-#include "Piece.h"
 #include "Empty.h"
 #include "King.h"
+#include "Piece.h"
 #include "Rook.h"
 #include <stdio.h>
 #include <iostream>
@@ -10,6 +10,7 @@
 
 #define BOARD_LENGTH 8
 #define WHITE '0'
+#define BLACK '1'
 #define EMPTY_COLOR '2'
 
 enum pieces{BLACK_KING = 'k', WHITE_KING = 'K',BLACK_QUEEN = 'q', WHITE_QUEEN = 'Q',
@@ -37,8 +38,9 @@ public:
 	void printBoard();							// print _board
 	const char* move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
-	bool isKingUnderAttack(int destCol, int destRow);
-
+	bool isKingUnderAttack(int srcRow, int srcCol, int destCol, int destRow) const;
+	bool isTherePiecesThatBlocking(int min, int max, int srcRow, 
+		int srcCol, int destRow, int destCol, bool checkCol) const;
 	// setters
 	void setTurn(const int turn);
 

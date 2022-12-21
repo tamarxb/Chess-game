@@ -12,7 +12,7 @@ public:
 
 	// methods
 	std::string isValidMove(int destRow, int destCol) const override;
-	bool isAttacking(int destRow, int destCol) const;
+	//bool isAttacking(Piece& king, Board& board) const override;
 
 };
 #pragma once

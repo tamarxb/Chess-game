@@ -72,8 +72,8 @@ void main()
 		turn = WHITE_TURN;
 	else
 		turn = BLACK_TURN;
-	King* bKing = new King(BLACK_KING, 0, 3, '1');		// position in the start of the game
-	King* wKing = new King(WHITE_KING, 7, 3, WHITE);		//   ================
+	King* bKing = new King(BLACK_KING, 3, 0, '1');		// position in the start of the game
+	King* wKing = new King(WHITE_KING, 3, 7, WHITE);		//   ================
 
 	Board* b = new Board(board, turn, bKing, wKing);
 
@@ -82,12 +82,7 @@ void main()
 	//p.sendMessageToGraphics(msgToGraphics);   // send the board string
 
 	while (msgFromGraphics != "quit")
-	{
-		// should handle the string the sent from graphics
-		// according the protocol. Ex: e2e4           (move e2 to e4)
-		
-		// YOUR CODE
-		
+	{	
 		//////////////////////////////////////////////////
 		int startColIndex = msgFromGraphics[0] - 'a';
 		int startRowIndex = 7 - (msgFromGraphics[1] - '1');
@@ -97,20 +92,14 @@ void main()
 		
 		std::cout << "trying to move from " << startRowIndex << ", " << startColIndex << " to "
 			<< endRowIndex << ", " << endColIndex << "\n";
-		/*WHITE_TURN '0'
-		BLACK_TURN '1'	*/
+		/*WHITE_TURN '0' 48
+		BLACK_TURN '1'	49 */
 		const char* code = b->move(startRowIndex, startColIndex, endColIndex, endRowIndex);
 
-		//strcpy_s()
 		strcpy_s(msgToGraphics, code); // msgToGraphics should contain the result of the operation
 		b->printBoard();
-		/******* JUST FOR EREZ DEBUGGING ******/
-	//	int r = rand() % 10; // just for debugging......
-	//	msgToGraphics[0] = (char)(1 + '0');
-	//	msgToGraphics[1] = 0;
-		/******* JUST FOR EREZ DEBUGGING ******/
 
-		if (turn == BLACK_TURN && code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS)
+		if (turn == BLACK_TURN && (code == VALID_MOVE || code == VALID_MOVE_AND_CHECKMATE || code == VALID_MOVE_AND_CHESS))
 		{
 			turn = WHITE_TURN;
 			b->setTurn(WHITE_TURN);
@@ -132,6 +121,7 @@ void main()
 		// get message from graphics
 		msgFromGraphics = p.getMessageFromGraphics();
 		std::cout << msgFromGraphics << std::endl;
+		//system("cls");
 		
 	}
 

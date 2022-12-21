@@ -1,6 +1,7 @@
 #pragma once
-//#include "MyBoard.h"
 #include <string>
+#include <algorithm>
+#include <iostream>
 
 #define VALID_MOVE "0"                           					
 #define VALID_MOVE_AND_CHESS "1"							 
@@ -11,7 +12,6 @@
 #define INVALID_MOVE_AND_INVALID_MOVEMENT "6"                            
 #define INVALID_MOVE_SAME_SRC_AND_DEST "7"
 #define VALID_MOVE_AND_CHECKMATE "8"
-
 
 class Piece
 {
@@ -36,7 +36,7 @@ public:
 
 	// Methods
 	virtual std::string isValidMove(int destRow, int destCol) const = 0;
-	virtual bool isAttacking(int destRow, int destCol) const = 0;
+	//virtual bool isAttacking(Piece& king, Board& board) const = 0;
 
 	// Operator overloading
 	Piece& operator=(const Piece& other);

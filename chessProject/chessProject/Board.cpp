@@ -1,6 +1,7 @@
 #include "Board.h"
 #include <algorithm>
 
+//c'tor
 Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn, King* blackKing, King* whiteKing)
 {
 	for (int i = 0; i < BOARD_LENGTH; i++)
@@ -15,6 +16,7 @@ Board::Board(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int turn, King* blackKing
 	_turn = turn;
 }
 
+//d'tor
 Board::~Board()
 {
 	for (int i = 0; i < BOARD_LENGTH; i++)
@@ -26,6 +28,7 @@ Board::~Board()
 	}
 }
 
+//printing board
 void Board::printBoard()
 {
 	std::cout << "FIRST: " << _board[0][0]->getType() << "\n";
@@ -39,6 +42,7 @@ void Board::printBoard()
 	}
 }
 
+// checking all the rules of the chess game
 const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 {
 	std::cout << "src: " << _board[srcRow][srcCol]->getType() << "\n";
@@ -77,16 +81,23 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	}
 	/* after all checking we know that the movement is valid and all that
 	remains is to check if the move that took place caused check on the king*/
-	if (isKingUnderAttack(destCol, destRow))
+	if (isKingUnderAttack(srcRow, srcCol, destCol, destRow))
 	{
+		_board[destRow][destCol] = _board[srcRow][srcCol];
+		_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE);
 		return VALID_MOVE_AND_CHESS;
 	}
 	_board[destRow][destCol] = _board[srcRow][srcCol];
 	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
+	
+	
+
 	// need to add chess check
 	return VALID_MOVE;
 }
 
+
+// casting the string we got from graphics to 2d array 
 void Board::castFromStringToArray(std::string str)
 {
 	for (int i = 0; i < BOARD_LENGTH; i++)
@@ -119,27 +130,68 @@ void Board::castFromStringToArray(std::string str)
 }
 
 /*return true if the king is under attack*/
-bool Board::isKingUnderAttack(int destCol, int destRow)
+bool Board::isKingUnderAttack(int srcRow, int srcCol, int destCol, int destRow) const
 {
-	int rowDifferences = -1, colDifferences = -1;
+	King* king;
+	bool checkCol = true;
 	if (_turn == WHITE)
+		king = _blackKing;   // enemy king
+	else
+		king = _whiteKing;
+	int kingSrcCol = king->getSrcCol();
+	int kingSrcRow = king->getSrcRow();
+	int type = _board[srcRow][srcCol]->getType();
+	if(type == BLACK_ROOK || type == WHITE_ROOK)
 	{
-		rowDifferences = abs(destRow - _whiteKing->getSrcRow());
-		colDifferences = abs(destCol - _whiteKing->getSrcCol());
+		if (kingSrcRow == destRow)		// king and rook on the same col
+		{
+			int min = std::min(kingSrcCol, destCol);
+			int max = std::max(kingSrcCol, destCol);
+			checkCol = false;	// need to check row
+			return isTherePiecesThatBlocking(min, max, srcRow, srcCol, destRow, destCol, checkCol);
+		}
+		else if (destCol == kingSrcCol)	// king and rook on the same col
+		{
+			int min = std::min(destRow, kingSrcRow);
+			int max = std::max(destRow, kingSrcRow);
+			return isTherePiecesThatBlocking(min, max, srcRow, srcCol, destRow, destCol, checkCol);
+		}
+		return false;
+	}
+	
+	return false;
+}
+
+/* checking if there is pieces that blocking between the Piece and the king
+ if there is so he is not attacking*/
+bool Board::isTherePiecesThatBlocking(int min, int max, int srcRow, int srcCol, int destRow, int destCol, bool checkCol) const
+{
+	if (checkCol)
+	{
+		for (int i = min; i < max; i++)
+		{
+			if (_board[i][destCol]->getType() != EMPTY && _board[i][destCol]->getType() != BLACK_KING
+				&& _board[i][destCol]->getType() != WHITE_KING)
+			{
+				return false;
+			}
+		}
 	}
 	else
 	{
-		rowDifferences = abs(destRow - _blackKing->getSrcRow());
-		colDifferences = abs(destCol - _blackKing->getSrcCol());
+		for (int i = min; i < max; i++)
+		{
+			if (_board[destRow][i]->getType() != EMPTY && _board[destRow][i]->getType() != BLACK_KING
+				&& _board[destRow][i]->getType() != WHITE_KING)
+			{
+				return false;
+			}
+		}
 	}
-
-	if (rowDifferences > 1 || colDifferences > 1)
-		return false;
-	if (rowDifferences == 1 && colDifferences == 1)
-		return true;
+	
 	return true;
 }
-
+	
 void Board::setTurn(const int turn)
 {
 	_turn = turn;

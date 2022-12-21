@@ -1,12 +1,17 @@
 #include "King.h"
 
+//d'tor
+
 King::King(char type, int srcCol, int srcRow, char color) : Piece(type, srcCol, srcRow, color)
 {
 }
 
+//d'tor (only primitive fields)
 King::~King()
 {
 }
+
+// methods 
 
 std::string King::isValidMove(int destRow, int destCol) const
 {
@@ -19,7 +24,9 @@ std::string King::isValidMove(int destRow, int destCol) const
 
 }
 
-bool King::isAttacking(int destRow, int destCol) const
-{
-	return false;
-}
+// check if the king is attacking the other king
+
+//bool King::isAttacking(Piece& king, Board& board) const
+//{
+//	return false;
+//}

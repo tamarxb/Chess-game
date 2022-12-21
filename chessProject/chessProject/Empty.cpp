@@ -14,7 +14,7 @@ std::string Empty::isValidMove(int destRow, int destCol) const
 	return "0";
 }
 
-bool Empty::isAttacking(int destRow, int destCol) const
-{
-	return false;		// empty cant attack king
-}
+//bool Empty::isAttacking(Piece& king, Board& board) const
+//{
+//	return false;		// empty cant attack king
+//}
