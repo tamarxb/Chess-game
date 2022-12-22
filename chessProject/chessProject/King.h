@@ -14,7 +14,7 @@ public:
 	~King() override;
 
 	// methods
-	std::string isValidMove(int destRow, int destCol) const override;
+	std::string isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const override;
 	//bool isAttacking(Piece& king, Board& board) const override;
 
 };

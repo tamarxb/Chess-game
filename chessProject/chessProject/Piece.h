@@ -12,6 +12,8 @@
 #define INVALID_MOVE_AND_INVALID_MOVEMENT "6"                            
 #define INVALID_MOVE_SAME_SRC_AND_DEST "7"
 #define VALID_MOVE_AND_CHECKMATE "8"
+#define BOARD_LENGTH 8
+#define EMPTY2 '#'
 
 class Piece
 {
@@ -35,7 +37,7 @@ public:
 	void setColor(const char color);
 
 	// Methods
-	virtual std::string isValidMove(int destRow, int destCol) const = 0;
+	virtual std::string isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const = 0;
 	//virtual bool isAttacking(Piece& king, Board& board) const = 0;
 
 	// Operator overloading

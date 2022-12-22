@@ -8,7 +8,7 @@ Empty::~Empty()
 {
 }
 
-std::string Empty::isValidMove(int destRow, int destCol) const
+std::string Empty::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const
 {
 	// its empty so no need to check
 	return "0";

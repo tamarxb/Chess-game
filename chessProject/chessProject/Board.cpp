@@ -52,7 +52,7 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	_board[srcRow][srcCol]->setSrcRow(srcRow);
 	if (_board[srcRow][srcCol]->getColor() != _turn || _board[srcRow][srcCol]->getType() == '#')
 	{
-		return INVALID_MOVE_SRC_EMPTY;
+			return INVALID_MOVE_SRC_EMPTY;
 	}
 	if (_board[destRow][destCol]->getColor() == _turn && _board[destRow][destCol]->getType() != EMPTY)
 	{
@@ -67,7 +67,7 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	{
 		return INVALID_MOVE_SAME_SRC_AND_DEST;
 	}
-	if (_board[srcRow][srcCol]->isValidMove(destRow, destCol) == INVALID_MOVE_AND_INVALID_MOVEMENT)
+	if (_board[srcRow][srcCol]->isValidMove(_board, destRow, destCol) == INVALID_MOVE_AND_INVALID_MOVEMENT)
 	{
 		return INVALID_MOVE_AND_INVALID_MOVEMENT;
 	}
@@ -82,10 +82,15 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	}
 	Piece* copyThisBoard[BOARD_LENGTH][BOARD_LENGTH];
 	copyBoard(this->_board, copyThisBoard);
+	
 	_board[destRow][destCol] = _board[srcRow][srcCol];
 	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
+	
 	_board[destRow][destCol]->setSrcCol(destCol);
 	_board[destRow][destCol]->setSrcRow(destRow);
+	
+
+
 	/* after all checking we know that the movement is valid and all that
 	remains is to check if the move that took place caused check on the king*/
 	if (isKingUnderAttack(*_board[destRow][destCol]))
@@ -94,15 +99,36 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	}
 	
 	
-	//if (isKingUnderAttack(destRow, destCol))	// after movement
-	//{
-	//	// return the last board, I'm not using the operator overloading 
-	//	copyBoard(copyThisBoard, this->_board);
-	//	return INVALID_MOVE_CHESS;
-	//}
-	
+	// checking the all other Pieces
+	_turn = _turn == BLACK ? WHITE : BLACK;
+	for (int i = 0; i < BOARD_LENGTH; i++)
+	{
+		int rowKing = _turn == BLACK ? _blackKing->getSrcRow() : _whiteKing->getSrcRow();
+		int colKing = _turn == BLACK ? _blackKing->getSrcCol() : _whiteKing->getSrcCol();
+		for (int j = 0; j < BOARD_LENGTH; j++)
+		{
+			if (_board[i][j]->getType() != EMPTY)  // we need to check the enemy color
+			{
+				if (_turn == _board[i][j]->getColor() && isKingUnderAttack(*_board[i][j]))
+				{
+					_turn = _turn == BLACK ? WHITE : BLACK;
 
+					copyBoard(copyThisBoard, _board);
+					return INVALID_MOVE_AND_INVALID_MOVEMENT;
+				}
+				/*int row = _turn == BLACK ? _blackKing->getSrcRow() : _whiteKing->getSrcRow();
+				int col = _turn == BLACK ? _blackKing->getSrcCol() : _whiteKing->getSrcCol();
+				if (_board[i][j]->isValidMove(_board, row, col) == VALID_MOVE) {
+					_turn = _turn == BLACK ? WHITE : BLACK;
+					return INVALID_MOVE_CHESS;
+				}*/
+				
+
+			}
+		}
+	}
 	// need to add chess check
+//	_turn = _turn == BLACK ? WHITE : BLACK;
 	return VALID_MOVE;
 }
 
@@ -149,11 +175,11 @@ bool Board::isKingUnderAttack(const Piece& piece) const
 
 	// if the piece is not on the same row/col/diagn so there is no need to check the Piece isnt
 	// attcking the king
-	if (piece.getSrcRow() != king->getSrcRow() && piece.getSrcCol() != king->getSrcCol() &&
+	/*if (piece.getSrcRow() != king->getSrcRow() && piece.getSrcCol() != king->getSrcCol() &&
 		std::abs(piece.getSrcRow() - king->getSrcRow()) != std::abs(piece.getSrcCol() - king->getSrcCol()))
 	{
 		return false;
-	}
+	}*/
 		
 
 	// checking if there is other Pieces the bloacking the king
