@@ -8,11 +8,13 @@ Empty::~Empty()
 {
 }
 
-std::string Empty::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const
+std::string Empty::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol)
 {
 	// its empty so no need to check
-	return "0";
+	return VALID_MOVE;
 }
+
+
 
 //bool Empty::isAttacking(Piece& king, Board& board) const
 //{

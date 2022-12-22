@@ -13,7 +13,7 @@ King::~King()
 
 // methods 
 
-std::string King::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const
+std::string King::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol)
 {
 	
 	if ((abs(destRow - _srcRow) <= 1) && (abs(destCol - _srcCol) <= 1))

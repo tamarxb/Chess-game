@@ -16,7 +16,7 @@ Rook::~Rook()
 // methods
 
 // checking if the movement of the rook is valid according chess rules
-std::string Rook::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const
+std::string Rook::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol)
 {
 	if (_srcRow != destRow && _srcCol != destCol)
 	{
@@ -53,24 +53,6 @@ std::string Rook::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int dest
     return VALID_MOVE;
 
 }
-
-// checking if the rook is attacking the king
-//bool Rook::isAttacking(Piece& king, Board& board) const
-//{
-//	if (king.getSrcRow() == this->_srcRow)		// king and rook on the same row
-//	{
-//		// checking if there is pieces that blocking between the rook and the king
-//		// if there is so he is not attacking
-//		int srcCol = this->_srcCol;
-//		int min = std::min(king.getSrcCol(), srcCol);
-//		int max = std::max(king.getSrcCol(), srcCol);
-//		for (int i = min; i < max; i++)
-//		{
-//			
-//		}
-//	}
-//	return false;
-//}
 
 void Rook::setSrcCol(int srcCol)
 {

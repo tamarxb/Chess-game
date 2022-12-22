@@ -21,7 +21,7 @@ enum pieces{BLACK_KING = 'k', WHITE_KING = 'K',BLACK_QUEEN = 'q', WHITE_QUEEN = 
 
 class Board
 {
-protected:
+public:
 	//fields
 	Piece* _board[BOARD_LENGTH][BOARD_LENGTH];
 	char _turn;			// 0 - white, else - black
@@ -39,7 +39,7 @@ public:
 	void printBoard();							// print _board
 	const char* move(int srcRow, int srcCol, int destCol, int destRow);		// update the board and check if valid
 	void castFromStringToArray(std::string str);	// cast the string into _board
-	bool isKingUnderAttack(const Piece& piece) const;
+	bool isKingUnderAttack(const Piece& piece);
 	bool isTherePiecesThatBlocking(int min, int max, int srcRow, 
 		int srcCol, int destRow, int destCol, bool checkCol) const;
 	void copyBoard(Piece* srcPiece[BOARD_LENGTH][BOARD_LENGTH], Piece* destBoard[BOARD_LENGTH][BOARD_LENGTH]);

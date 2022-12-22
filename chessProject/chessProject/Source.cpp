@@ -72,7 +72,7 @@ void main()
 		turn = WHITE_TURN;
 	else
 		turn = BLACK_TURN;
-	King* bKing = new King(BLACK_KING, 3, 0, '1');		// position in the start of the game
+	King* bKing = new King(BLACK_KING, 3, 0, BLACK);		// position in the start of the game
 	King* wKing = new King(WHITE_KING, 3, 7, WHITE);		//   ================
 
 	Board* b = new Board(board, turn, bKing, wKing);

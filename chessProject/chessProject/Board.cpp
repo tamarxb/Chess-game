@@ -71,7 +71,6 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	{
 		return INVALID_MOVE_AND_INVALID_MOVEMENT;
 	}
-
 	// checking if there are pieces the blocking the Piece
 	for (int col = std::min(srcCol, destCol) + 1; col < std::max(srcCol, destCol); col++)
 	{
@@ -109,21 +108,13 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 		{
 			if (_board[i][j]->getType() != EMPTY)  // we need to check the enemy color
 			{
-				if (_turn == _board[i][j]->getColor() && isKingUnderAttack(*_board[i][j]))
+				if (isKingUnderAttack(*_board[i][j]))
 				{
 					_turn = _turn == BLACK ? WHITE : BLACK;
 
 					copyBoard(copyThisBoard, _board);
 					return INVALID_MOVE_AND_INVALID_MOVEMENT;
 				}
-				/*int row = _turn == BLACK ? _blackKing->getSrcRow() : _whiteKing->getSrcRow();
-				int col = _turn == BLACK ? _blackKing->getSrcCol() : _whiteKing->getSrcCol();
-				if (_board[i][j]->isValidMove(_board, row, col) == VALID_MOVE) {
-					_turn = _turn == BLACK ? WHITE : BLACK;
-					return INVALID_MOVE_CHESS;
-				}*/
-				
-
 			}
 		}
 	}
@@ -143,84 +134,50 @@ void Board::castFromStringToArray(std::string str)
 			char c = str[i * BOARD_LENGTH + j];
 			if (c == BLACK_KING)
 			{
-				_board[i][j] = (Piece*)new King(BLACK_KING, i, j, '1');
+				_board[i][j] = (Piece*)new King(BLACK_KING, j, i, '1');
 			}
 			else if (c == WHITE_KING)
 			{
-				_board[i][j] = (Piece*)new King(WHITE_KING, i, j, WHITE);
+				_board[i][j] = (Piece*)new King(WHITE_KING, j, i, WHITE);
 			}
 			else if (c == BLACK_ROOK)
 			{
-				_board[i][j] = (Piece*)new Rook(BLACK_ROOK, i, j, '1');
+				_board[i][j] = (Piece*)new Rook(BLACK_ROOK, j, i, '1');
 			}
 			else if (c == WHITE_ROOK)
 			{
-				_board[i][j] = (Piece*)new Rook(WHITE_ROOK, i, j, WHITE);
+				_board[i][j] = (Piece*)new Rook(WHITE_ROOK, j, i, WHITE);
 			}
 			else          // empty 
 			{
-				_board[i][j] = (Piece*)new Empty(EMPTY, i, j, EMPTY_COLOR);  
+				_board[i][j] = (Piece*)new Empty(EMPTY, j, i, EMPTY_COLOR);  
 			}
 		}
 	}
 }
 
-bool Board::isKingUnderAttack(const Piece& piece) const
+bool Board::isKingUnderAttack(const Piece& piece)
 {
 	King* king;
-	if (_turn == WHITE)
-		king = _blackKing;   // enemy king
-	else
-		king = _whiteKing;
-
-	// if the piece is not on the same row/col/diagn so there is no need to check the Piece isnt
-	// attcking the king
-	/*if (piece.getSrcRow() != king->getSrcRow() && piece.getSrcCol() != king->getSrcCol() &&
-		std::abs(piece.getSrcRow() - king->getSrcRow()) != std::abs(piece.getSrcCol() - king->getSrcCol()))
-	{
-		return false;
-	}*/
-		
-
-	// checking if there is other Pieces the bloacking the king
-
-	if (piece.getSrcRow() == king->getSrcRow())
-	{
-		int minCol = std::min(piece.getSrcCol(), king->getSrcCol());
-		int maxCol = std::max(piece.getSrcCol(), king->getSrcCol());
 	
-		for (int i = minCol; i < maxCol; i++)
+	king = _turn == WHITE ? _blackKing : _whiteKing;	// we want enemy king
+
+	for (int i = 0; i < BOARD_LENGTH; i++)
+	{
+		for (int j = 0; j < BOARD_LENGTH; j++)
 		{
-			if (_board[piece.getSrcRow()][i]->getType() != EMPTY)
+			if (_board[i][j]->getType() == EMPTY || _board[i][j]->getType() == king->getType() 
+				|| _board[i][j]->getColor() == king->getColor())
 			{
-				if (piece.getSrcCol() != i && king->getSrcCol() != i)
-					return false;
+				continue;
 			}
-			//&& _board[i][piece.getSrcCol()]->getType() != BLACK_ROOK && _board[i][piece.getSrcCol()]->getType() != WHITE_ROOK)
+			if (_board[i][j]->isValidMove(_board, king->getSrcRow(), king->getSrcCol()) == VALID_MOVE)
+			{
+				return true;	
+			}
+			
 		}
 	}
-	else if(piece.getSrcCol() == king->getSrcCol())		// same col
-	{
-		int minRow = std::min(piece.getSrcRow(), king->getSrcRow());
-		int maxRow = std::max(piece.getSrcRow(), king->getSrcRow());
-
-		for (int i = minRow; i < maxRow; i++)
-		{
-			if (_board[i][piece.getSrcCol()]->getType() != EMPTY)
-			{
-				if(piece.getSrcRow() != i && king->getSrcRow() != i)
-					return false;
-			}
-			// && _board[piece.getSrcRow()][i]->getType() != BLACK_ROOK && _board[piece.getSrcRow()][i]->getType() != WHITE_ROOK
-		}
-	}
-	// need to add else for diagonal but later
-	if ((piece.getType() == BLACK_ROOK || piece.getType() == WHITE_ROOK) 
-		&& (piece.getSrcRow() == king->getSrcRow() || piece.getSrcCol() == king->getSrcCol()))
-	{ 
-		return true;
-	}
-	
 	return false;
 }
 

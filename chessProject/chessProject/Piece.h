@@ -37,8 +37,7 @@ public:
 	void setColor(const char color);
 
 	// Methods
-	virtual std::string isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol) const = 0;
-	//virtual bool isAttacking(Piece& king, Board& board) const = 0;
+	virtual std::string isValidMove(Piece* board[8][8], int destRow, int destCol) = 0;
 
 	// Operator overloading
 	Piece& operator=(const Piece& other);
