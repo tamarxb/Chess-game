@@ -18,22 +18,22 @@ Rook::~Rook()
 // checking if the movement of the rook is valid according chess rules
 std::string Rook::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int destRow, int destCol)
 {
-	if (_srcRow != destRow && _srcCol != destCol)
-	{
-		return INVALID_MOVE_AND_INVALID_MOVEMENT;
-	}
+    if (_srcRow != destRow && _srcCol != destCol)
+    {
+        return INVALID_MOVE_AND_INVALID_MOVEMENT;
+    }
 
     int start_row = _srcRow;
     int end_row = destRow;
     int start_col = _srcCol;
     int end_col = destCol;
-    if (_srcRow == destRow) 
+    if (_srcRow == destRow)
     {
         // Destination is on the same row, so iterate over the columns
         start_col = std::min(_srcCol, destCol) + 1;
         end_col = std::max(_srcCol, destCol);
     }
-    else 
+    else
     {
         // Destination is on the same column, so iterate over the rows
         start_row = std::min(_srcRow, destRow) + 1;
@@ -43,14 +43,23 @@ std::string Rook::isValidMove(Piece* board[BOARD_LENGTH][BOARD_LENGTH], int dest
     {
         for (int j = start_col; j <= end_col; j++)
         {
-            std::cout << "CHECK" << std::endl;
+           // std::cout << "CHECK" << std::endl;
+            /*if (board[i][j]->getType() != EMPTY2 && board[i][j]->getColor() == board[_srcRow][_srcCol]->getColor()
+                && board[i][j]->getType() != 'k' && board[i][j]->getType() != 'k')
+            {
+                continue;
+            }
+            else
+                return INVALID_MOVE_AND_INVALID_MOVEMENT;*/
             if (board[i][j]->getType() != EMPTY2)
             {
                 return INVALID_MOVE_AND_INVALID_MOVEMENT;
             }
+
         }
     }
     return VALID_MOVE;
+
 
 }
 

@@ -1,7 +1,11 @@
 #pragma once
 #include "Empty.h"
 #include "King.h"
+#include "Bishop.h"
+#include "Knight.h"
 #include "Piece.h"
+#include "Queen.h"
+#include "Pawn.h"
 #include "Rook.h"
 #include <stdio.h>
 #include <iostream>

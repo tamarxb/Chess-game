@@ -71,28 +71,22 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 	{
 		return INVALID_MOVE_AND_INVALID_MOVEMENT;
 	}
-	// checking if there are pieces the blocking the Piece
-	for (int col = std::min(srcCol, destCol) + 1; col < std::max(srcCol, destCol); col++)
-	{
-		if (_board[srcRow][col]->getType() != EMPTY)
-		{
-			return INVALID_MOVE_AND_INVALID_MOVEMENT;
-		}
-	}
+	
 	Piece* copyThisBoard[BOARD_LENGTH][BOARD_LENGTH];
 	copyBoard(this->_board, copyThisBoard);
 	
-	_board[destRow][destCol] = _board[srcRow][srcCol];
-	_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
+	char saveOldColor = _board[destRow][destCol]->getColor();
+	this->_board[destRow][destCol] = _board[srcRow][srcCol];
+	this->_board[srcRow][srcCol] = (Piece*)new Empty(EMPTY, srcRow, srcCol, WHITE); // the type doesnt matter bc its Empty
 	
-	_board[destRow][destCol]->setSrcCol(destCol);
-	_board[destRow][destCol]->setSrcRow(destRow);
+	this->_board[destRow][destCol]->setSrcCol(destCol);
+	this->_board[destRow][destCol]->setSrcRow(destRow);
 	
 
 
 	/* after all checking we know that the movement is valid and all that
 	remains is to check if the move that took place caused check on the king*/
-	if (isKingUnderAttack(*_board[destRow][destCol]))
+	if (saveOldColor != _turn && isKingUnderAttack(*_board[destRow][destCol]))
 	{
 		return VALID_MOVE_AND_CHESS;
 	}
@@ -106,7 +100,7 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 		int colKing = _turn == BLACK ? _blackKing->getSrcCol() : _whiteKing->getSrcCol();
 		for (int j = 0; j < BOARD_LENGTH; j++)
 		{
-			if (_board[i][j]->getType() != EMPTY)  // we need to check the enemy color
+			if (_board[i][j]->getType() != EMPTY && _board[i][j]->getColor() != _turn)  // we need to check the enemy color
 			{
 				if (isKingUnderAttack(*_board[i][j]))
 				{
@@ -119,7 +113,7 @@ const char* Board::move(int srcRow, int srcCol, int destCol, int destRow)
 		}
 	}
 	// need to add chess check
-//	_turn = _turn == BLACK ? WHITE : BLACK;
+	_turn = _turn == BLACK ? WHITE : BLACK;		// back to the turn
 	return VALID_MOVE;
 }
 
@@ -147,6 +141,38 @@ void Board::castFromStringToArray(std::string str)
 			else if (c == WHITE_ROOK)
 			{
 				_board[i][j] = (Piece*)new Rook(WHITE_ROOK, j, i, WHITE);
+			}
+			else if (c == BLACK_BISHOP)
+			{
+				_board[i][j] = (Piece*)new Bishop(BLACK_BISHOP, j, i, BLACK);
+			}
+			else if (c == WHITE_BISHOP)
+			{
+				_board[i][j] = (Piece*)new Bishop(WHITE_BISHOP, j, i, WHITE);
+			}
+			else if (c == BLACK_KNIGHT)
+			{
+				_board[i][j] = (Piece*)new Knight(BLACK_KNIGHT, j, i, BLACK);
+			}
+			else if (c == WHITE_KNIGHT)
+			{
+				_board[i][j] = (Piece*)new Knight(WHITE_KNIGHT, j, i, WHITE);
+			}
+			else if (c == BLACK_QUEEN)
+			{
+				_board[i][j] = (Piece*)new Queen(BLACK_QUEEN, j, i, BLACK);
+			}
+			else if (c == WHITE_QUEEN)
+			{
+				_board[i][j] = (Piece*)new Queen(WHITE_QUEEN, j, i, WHITE);
+			}
+			else if (c == BLACK_PAWN)
+			{
+				_board[i][j] = (Piece*)new Pawn(BLACK_PAWN, j, i, BLACK);
+			}
+			else if (c == WHITE_PAWN)
+			{
+				_board[i][j] = (Piece*)new Pawn(WHITE_PAWN, j, i, WHITE);
 			}
 			else          // empty 
 			{
